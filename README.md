@@ -1,57 +1,87 @@
-# IHSG Algorithmic Trading Bot 📈
+# IHSG AI Trading Bot 🚀
 
-Bot trading otomatis berbasis Python yang dirancang untuk menganalisis saham di Bursa Efek Indonesia (IHSG) menggunakan strategi teknikal. Bot ini berfungsi sebagai sistem *screener* dan pemberi sinyal (*alert*) melalui terminal dan pencatatan berkas.
+Bot trading berbasis Python yang terintegrasi dengan **Gemma 4** (via Ollama) dan **OpenClaw** untuk analisis teknikal saham Indonesia (IHSG) secara cerdas dan otomatis.
 
-## 🚀 Fitur Utama
-- **Data Real-time**: Mengintegrasikan data dari Yahoo Finance API.
-- **Analisis Teknikal**: Menghitung RSI (Relative Strength Index) dan SMA (Simple Moving Average) Golden/Death Cross secara otomatis.
-- **Smart Scheduler**: Berjalan otomatis mengikuti jam operasional Bursa Efek Indonesia (09:00 - 16:00 WIB).
-- **Logging & History**: Mencatat setiap aktivitas dalam `bot.log` dan sinyal beli/jual dalam `signals.txt`.
+## 📋 Fitur Utama
+- **AI Analysis**: Analisis naratif mendalam menggunakan model Gemma 4 lokal.
+- **Technical Indicators**: Perhitungan otomatis RSI (14), SMA (20), dan SMA (50).
+- **Dual Mode Interface**: Gunakan Terminal (CLI) atau Telegram (via OpenClaw).
+- **Fast Scan**: Mode tanpa AI untuk hasil instan dalam hitungan detik.
+- **Automation**: Penjadwalan otomatis sesuai jam bursa IHSG.
 
-## 🛠️ Instalasi
+---
 
-1. **Clone atau download** repositori ini ke komputer Anda.
-2. **Install dependensi** yang diperlukan:
+## 🛠️ Cara Instalasi & Persiapan
+
+1. **Clone & Masuk ke Folder**
+   ```bash
+   cd /Users/gungandre/Desktop/testing
+   ```
+
+2. **Instal Dependensi**
    ```bash
    pip install -r requirements.txt
    ```
 
-## ⚙️ Konfigurasi
+3. **Persiapan AI (Ollama)**
+   - Pastikan [Ollama](https://ollama.com/) sudah terinstall dan berjalan.
+   - Download model Gemma 4:
+     ```bash
+     ollama pull gemma4:e4b
+     ```
 
-Ubah file `.env` untuk menyesuaikan saham yang ingin dipantau dan parameter strategi:
+4. **Konfigurasi `.env`**
+   Pastikan file `.env` sudah sesuai (terutama daftar saham `TICKERS`).
 
-```env
-TICKERS=BBCA.JK,TLKM.JK,ASII.JK,BBRI.JK,BMRI.JK
-RSI_PERIOD=14
-SMA_SHORT=20
-SMA_LONG=50
-```
+---
 
-*Pastikan setiap kode saham diakhiri dengan `.JK` untuk pasar Indonesia.*
+## 💻 Cara Penggunaan (Terminal/CLI)
 
-## 📈 Cara Penggunaan
+Gunakan perintah berikut langsung di terminal Anda:
 
-Bot ini memiliki dua mode eksekusi:
+### 1. Mode Cerdas (Dengan AI - Butuh ~4 Menit)
+Cocok untuk analisis mendalam di akhir hari atau sebelum beli saham.
+- **Cek satu saham**: `python3 cli_trading.py check BBCA`
+- **Scan semua saham**: `python3 cli_trading.py scan`
+- **Analisis Portofolio**: `python3 cli_trading.py portfolio`
 
-### 1. Mode Cek Sekarang (Dry Run)
-Gunakan mode ini untuk melihat sinyal dari seluruh saham yang dipantau saat ini juga.
+### 2. Mode Instan (Tanpa AI - Super Cepat)
+Cocok untuk pengecekan cepat saat jam bursa sedang berlangsung.
+- **Cek saham cepat**: `python3 cli_trading.py check BBCA --no-ai`
+- **Scan semua saham cepat**: `python3 cli_trading.py scan --no-ai`
+- **Status terakhir (Cache)**: `python3 cli_trading.py status`
+
+---
+
+## 📱 Cara Penggunaan (Telegram)
+
+Jika OpenClaw Anda sudah berjalan, Anda bisa chat langsung ke bot Telegram:
+
+- **Perintah Natural**: "Cek saham BBCA", "Gimana kabar TLKM hari ini?", "Scan portofolio saya".
+- **Perintah Paksa (Shell)**: 
+  `Jalankan command terminal ini: cd /Users/gungandre/Desktop/testing && python3 cli_trading.py check BBCA --no-ai`
+
+> **Catatan**: Jika di dalam Grup Telegram, Anda mungkin perlu **mention** bot terlebih dahulu.
+
+---
+
+## ⏰ Otomatisasi (Scheduler)
+Untuk menjalankan bot secara otomatis setiap 15-30 menit selama jam bursa:
 ```bash
-python3 main.py --now
+python3 main.py
 ```
 
-### 2. Mode Penjadwalan (Monitoring Kontinu)
-Gunakan mode ini untuk membiarkan bot berjalan otomatis setiap 15 menit selama jam bursa aktif.
-```bash
-python3 main.py --schedule
-```
+---
 
-## 📂 Struktur Proyek
-- `main.py`: Titik masuk utama aplikasi.
-- `config.py`: Pengaturan variabel lingkungan dan jam bursa.
-- `src/data_ingestion.py`: Logika pengambilan data API.
-- `src/logic_engine.py`: Perhitungan indikator dan logika strategi.
-- `src/notifier.py`: Sistem pengiriman sinyal ke terminal/berkas.
-- `src/scheduler.py`: Pengatur jadwal operasional bot.
+## ⚙️ Ringkasan Command CLI
+| Command | Deskripsi |
+| :--- | :--- |
+| `check [TICKER]` | Analisis mendalam satu saham (contoh: BBCA, ASII) |
+| `scan` | Scan semua daftar pantau di `.env` |
+| `portfolio` | Ringkasan kondisi pasar secara keseluruhan |
+| `status` | Lihat hasil scan terakhir tanpa panggil API lagi |
+| `tickers` | Lihat daftar saham yang sedang dipantau |
+| `ai-status` | Cek apakah Ollama/Gemma4 siap digunakan |
 
-## ⚠️ Disclaimer
-Trading saham memiliki risiko finansial yang tinggi. Bot ini dibuat untuk tujuan edukasi dan alat bantu analisis. Selalu lakukan analisis mandiri (DYOR) sebelum mengambil keputusan investasi. Pengembang tidak bertanggung jawab atas kerugian yang mungkin terjadi.
+---
+*Disclaimer: Investasi saham memiliki risiko. Bot ini adalah alat bantu analisis teknikal, bukan jaminan keuntungan. Gunakan dengan bijak (DYOR).*
